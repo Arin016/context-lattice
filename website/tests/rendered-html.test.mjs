@@ -1,33 +1,14 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render(path = "/") {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
-
-  return worker.fetch(
-    new Request(`https://context-lattice.example${path}`, {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
+async function rendered(path = "/") {
+  const relative = path === "/" ? "index.html" : `${path.slice(1)}/index.html`;
+  return readFile(new URL(`../out/${relative}`, import.meta.url), "utf8");
 }
 
-test("server-renders the Context Lattice product page", async () => {
-  const response = await render();
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-
-  const html = await response.text();
+test("exports the Context Lattice product page", async () => {
+  const html = await rendered();
   assert.match(html, /<title>Context Lattice — Source-verifiable memory for AI<\/title>/i);
   assert.match(html, /Context that lasts\./);
   assert.match(html, /Evidence that holds\./);
@@ -38,7 +19,7 @@ test("server-renders the Context Lattice product page", async () => {
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|Your site is taking shape/);
 });
 
-test("server-renders every publication route", async () => {
+test("exports every publication route with shared header links", async () => {
   const routes = [
     ["/engineering", /Building memory systems that can show their work\./],
     ["/research", /Research &amp;/],
@@ -47,8 +28,12 @@ test("server-renders every publication route", async () => {
   ];
 
   for (const [path, expected] of routes) {
-    const response = await render(path);
-    assert.equal(response.status, 200, path);
-    assert.match(await response.text(), expected, path);
+    const html = await rendered(path);
+    assert.match(html, expected, path);
+    assert.match(html, /href="\/engineering\/"/, path);
+    assert.match(html, /href="\/research\/"/, path);
+    assert.match(html, /href="\/security\/"/, path);
+    assert.match(html, /href="\/docs\/"/, path);
+    assert.match(html, /Documentation/, path);
   }
 });
