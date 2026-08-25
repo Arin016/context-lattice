@@ -1,21 +1,13 @@
-const githubUrl = "https://github.com/Arin016/context-lattice";
+import { LatticeMark } from "./components/LatticeMark";
+import { SiteFooter } from "./components/SiteFooter";
+import { SiteHeader } from "./components/SiteHeader";
 
-function LatticeMark() {
-  return (
-    <span className="lattice-mark" aria-hidden="true">
-      <i /><i /><i />
-    </span>
-  );
-}
+const githubUrl = "https://github.com/Arin016/context-lattice";
 
 export default function Home() {
   return (
     <main>
-      <nav className="site-nav" aria-label="Primary navigation">
-        <a className="brand" href="#top" aria-label="Context Lattice home"><LatticeMark /><span>Context Lattice</span></a>
-        <div className="nav-links"><a href="#product">Product</a><a href="#benchmarks">Benchmarks</a><a href="#developers">Developers</a><a href="#security">Security</a></div>
-        <a className="nav-cta" href={githubUrl} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </nav>
+      <SiteHeader />
 
       <section className="hero" id="top">
         <p className="eyebrow">Source-verifiable memory for AI</p>
@@ -122,7 +114,7 @@ export default function Home() {
         <div className="closing-row"><div className="brand"><LatticeMark /><span>Context Lattice</span></div><div><a className="button secondary" href={`${githubUrl}#readme`} target="_blank" rel="noreferrer">Read the docs</a><a className="button primary" href={githubUrl} target="_blank" rel="noreferrer">Start building <span aria-hidden="true">→</span></a></div></div>
       </section>
 
-      <footer className="footer section-shell"><span>Context Lattice · v0.3.0</span><span>MIT licensed · Python 3.11+ · MCP 2.x</span><a href={githubUrl} target="_blank" rel="noreferrer">GitHub ↗</a></footer>
+      <SiteFooter />
     </main>
   );
 }
