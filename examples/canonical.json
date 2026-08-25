@@ -1,0 +1,19 @@
+{
+  "schema": "context-lattice/v1",
+  "conversation_id": "release-planning",
+  "title": "Release planning",
+  "messages": [
+    {
+      "role": "user",
+      "content": "The deployment region is ap-south-1.",
+      "timestamp": "2026-08-20T10:00:00Z",
+      "fact_key": "deployment-region",
+      "entities": ["ap-south-1"]
+    },
+    {
+      "role": "assistant",
+      "content": "Recorded the deployment region as ap-south-1.",
+      "timestamp": "2026-08-20T10:00:05Z"
+    }
+  ]
+}

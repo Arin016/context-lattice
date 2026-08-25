@@ -1,0 +1,97 @@
+{
+  "dataset": {
+    "questions": 50,
+    "events": 240,
+    "categories": [
+      "correction",
+      "exact_identifier",
+      "old_fact",
+      "semantic_distractor",
+      "split_evidence",
+      "time_range",
+      "unanswerable"
+    ]
+  },
+  "index": {
+    "milliseconds": 15.66,
+    "summary_nodes": 50,
+    "embedding_model": "hash-embedding-v2-d65536-f96",
+    "external_calls": 0,
+    "estimated_cost_usd": 0
+  },
+  "metrics": {
+    "recent_600_tokens": {
+      "source_recall_at_budget": 0.14,
+      "verifiable_source_recall": 0.14,
+      "answer_accuracy": 0.14,
+      "stale_fact_rate": 0.0,
+      "unsupported_claim_rate": 0.2,
+      "mean_prompt_tokens": 587,
+      "p95_retrieval_ms": 0.0,
+      "accuracy_by_category": {
+        "correction": 0.0,
+        "exact_identifier": 0.0,
+        "old_fact": 0.0,
+        "semantic_distractor": 0.0,
+        "split_evidence": 0.0,
+        "time_range": 0.875,
+        "unanswerable": 0.0
+      }
+    },
+    "rolling_summary": {
+      "source_recall_at_budget": 0.62,
+      "verifiable_source_recall": 0.0,
+      "answer_accuracy": 0.62,
+      "stale_fact_rate": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "mean_prompt_tokens": 1500,
+      "p95_retrieval_ms": 0.01,
+      "accuracy_by_category": {
+        "correction": 1.0,
+        "exact_identifier": 0.0,
+        "old_fact": 0.0,
+        "semantic_distractor": 1.0,
+        "split_evidence": 0.625,
+        "time_range": 1.0,
+        "unanswerable": 1.0
+      }
+    },
+    "flat_vector": {
+      "source_recall_at_budget": 0.85,
+      "verifiable_source_recall": 0.85,
+      "answer_accuracy": 0.68,
+      "stale_fact_rate": 0.16,
+      "unsupported_claim_rate": 0.1,
+      "mean_prompt_tokens": 79.8,
+      "p95_retrieval_ms": 3.0,
+      "accuracy_by_category": {
+        "correction": 0.0,
+        "exact_identifier": 0.875,
+        "old_fact": 0.875,
+        "semantic_distractor": 0.0,
+        "split_evidence": 0.875,
+        "time_range": 1.0,
+        "unanswerable": 1.0
+      }
+    },
+    "hierarchical_hybrid": {
+      "source_recall_at_budget": 0.85,
+      "verifiable_source_recall": 0.85,
+      "answer_accuracy": 0.84,
+      "stale_fact_rate": 0.0,
+      "unsupported_claim_rate": 0.1,
+      "mean_prompt_tokens": 32.8,
+      "p95_retrieval_ms": 1.92,
+      "accuracy_by_category": {
+        "correction": 1.0,
+        "exact_identifier": 0.875,
+        "old_fact": 0.875,
+        "semantic_distractor": 0.0,
+        "split_evidence": 0.875,
+        "time_range": 1.0,
+        "unanswerable": 1.0
+      }
+    }
+  },
+  "metric_note": "answer_accuracy is evidence-grounded: all gold sources retrieved, no stale source, and correct abstention for unanswerable cases; it is not an LLM-judge score. Rolling-summary coverage is not counted as verifiable source recall because the summary has no raw citations."
+}

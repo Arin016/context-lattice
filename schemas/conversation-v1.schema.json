@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lattice.local/schemas/conversation-v1.schema.json",
+  "title": "Context Lattice Conversation",
+  "type": "object",
+  "required": ["schema", "conversation_id", "messages"],
+  "properties": {
+    "schema": {"const": "context-lattice/v1"},
+    "conversation_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string"},
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "content"],
+        "properties": {
+          "role": {"type": "string"},
+          "content": {"type": "string", "minLength": 1},
+          "timestamp": {"type": "string"},
+          "fact_key": {"type": "string"},
+          "entities": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

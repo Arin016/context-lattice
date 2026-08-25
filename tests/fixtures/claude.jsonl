@@ -1,0 +1,2 @@
+{"type":"user","sessionId":"claude-session-1","timestamp":"2026-08-23T12:00:00Z","message":{"role":"user","content":[{"type":"text","text":"The release branch is release/cedar."}]}}
+{"type":"assistant","sessionId":"claude-session-1","timestamp":"2026-08-23T12:00:02Z","message":{"role":"assistant","content":[{"type":"text","text":"Recorded release/cedar."}]}}
