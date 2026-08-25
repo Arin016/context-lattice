@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import IO
+from typing import BinaryIO
 
 
 class DatabaseMaintenanceLock:
@@ -10,15 +10,17 @@ class DatabaseMaintenanceLock:
 
     def __init__(self, database: Path) -> None:
         self.path = Path(f"{database}.sync.lock")
-        self.handle: IO[str] | None = None
+        self.handle: BinaryIO | None = None
 
     def __enter__(self) -> "DatabaseMaintenanceLock":
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.handle = self.path.open("a+", encoding="utf-8")
+        self.handle = self.path.open("a+b")
         os.chmod(self.path, 0o600)
-        self.handle.seek(0)
-        if not self.handle.read(1):
-            self.handle.write("0")
+        # Reading the locked byte raises PermissionError on Windows. File metadata
+        # remains readable, so use its size to initialize the byte without touching
+        # a region another process may already hold.
+        if os.fstat(self.handle.fileno()).st_size == 0:
+            self.handle.write(b"0")
             self.handle.flush()
         self.handle.seek(0)
         try:
