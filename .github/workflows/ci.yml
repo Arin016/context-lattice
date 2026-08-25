@@ -34,3 +34,19 @@ jobs:
       - run: python -m build
       - run: python -m pip install --force-reinstall --no-deps dist/context_lattice-0.3.0-py3-none-any.whl
       - run: context-lattice golden-eval --output golden-results.json
+
+  website:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
